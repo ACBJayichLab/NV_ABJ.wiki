@@ -1,0 +1,1 @@
+Hardware implementation of the SG384
