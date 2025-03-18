@@ -2,6 +2,10 @@
 * [Home]()
 * [Python Style Guide]()
 
-**Interfaces**
-* [Signal Generators]()
-> * [SG384]()
+<details>
+<summary>Interfaces</summary>
+<details>
+<summary>Signal Generators</summary>
+* [SG384]()
+</details>
+</details>
