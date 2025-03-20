@@ -3,7 +3,9 @@
 # Photon Counter Physical Implementation
 
 # Fundamental Limitations
-The national instruments photon counter has a fundamental limit associated with the daq clock. This can be visualized below where we see a stepping function. The Clock that is input into the daq is a 20MHz signal from the SRS and we can see that the counts increase by one roughly every clock cycle.
+The national instruments photon counter has a fundamental limit associated with the daq clock. This can be visualized below where we see a stepping function. The Clock that is input into the daq is a 20MHz signal from the SRS and we can see that the counts increase by one roughly every clock cycle. 
+
+For the NI PXIe-6361 this corresponds to a counting limit of 25M Samples per second and a minimum dwell time of 150ns with 25ns bin spacing
 
 ![ni_daq_dwell_time](https://github.com/user-attachments/assets/6a88f0a7-cb04-4cf9-a2e8-42f69b9fb623)
 
