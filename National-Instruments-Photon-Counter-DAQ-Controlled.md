@@ -29,7 +29,7 @@ If you want to return per second on the trigger
 
 
 # Photon Counter Physical Implementation
-![signal_timing](https://github.com/user-attachments/assets/7390ace9-4d07-43f5-b179-35bc73fd14a5)
+![signal_timing](https://github.com/user-attachments/assets/abeaf92e-903b-4e03-8fad-0f6775901e80)
 
 # Fundamental Limitations
 The national instruments' photon counter has a fundamental limit associated with the daq clock. This can be visualized below where we see a stepping function. The Clock that is input into the daq is a 20MHz signal from the SRS and we can see that the counts increase by one roughly every clock cycle. 
