@@ -1,5 +1,31 @@
 # Code Examples 
 
+To implement a counter class you simply need to supply the name of the device, the counter port, and the trigger port
+
+    device_name = "PXI1Slot4"
+    counter_pfi = "pfi0"
+    trigger_pfi = "pfi2"
+
+    
+    photon_counter = NationalInstrumentsPhotonCounter(device_name=device_name,
+                                   counter_pfi=counter_pfi,
+                                   trigger_pfi=trigger_pfi)
+
+To get the counts of a singular count for a dwell time you can call get_counts_raw function 
+
+    counts = photon_counter.get_counts_raw(dwell_time_nano_seconds=150)
+
+To get per seconds just call get_counts_per_second 
+
+    counts_per_sec = photon_counter.get_counts_per_second(dwell_time_nano_seconds=150)
+
+If you are running a repeated triggered event such as with a sequence that's repeated like we traditionally get_counts_raw_when_triggered
+
+    counts = photon_counter.get_counts_raw_when_triggered(dwell_time_nano_seconds=150,number_of_data_taking_cycles=10)
+
+If you want to return per second on the trigger 
+
+
 # Photon Counter Physical Implementation
 
 # Fundamental Limitations
