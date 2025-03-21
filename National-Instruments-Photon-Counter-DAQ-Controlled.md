@@ -29,8 +29,25 @@ If you want to return per second on the trigger
 
 
 # Photon Counter Physical Implementation
-Because this relies on two functionalities there are two clocks that matter. There is the daq clock that will determine the max sample rate and the minimum sample time known as the maximum analog out of the daq, then there is the clock that will determine the step resolution also known as the maximum timebase of the daq. 
+Because this relies on two functionalities there are two clocks that matter. There is the daq clock that will determine the max sample rate and the minimum sample time known as the maximum analog out of the daq, then there is the clock that will determine the step resolution also known as the maximum timebase of the daq. If you would like to find this out you can use the code below for a NI PXIe-6363 there is a base clock of 100MHz, and a sample clock of 20MHz. This corresponds to a sampling max of 20 mega count per second, minimum timing of 150ns, and a minimum clock resolution of 20ns. 
 
+    import nidaqmx
+    import nidaqmx.system
+
+    device_name = "PXI1Slot4"
+    port = "port0"
+    device = nidaqmx.system.device.Device(device_name)
+
+    daq_clock = device.ci_max_timebase
+
+    with nidaqmx.Task() as samp_clk_task:
+            samp_clk_task.di_channels.add_di_chan(f"{device_name}/{port}")
+            sample_clock = samp_clk_task.timing.samp_clk_max_rate*2 # This converts it to Hz 
+
+    print(f"The DAQs max clock is {daq_clock} Hz")
+    print(f"The DAQs max sample rate is {sample_clock} Hz")
+    print(f"Minimum sample time {3*pow(10,9)/sample_clock} ns")
+    print(f"Timing resolution {2*pow(10,9)/daq_clock} ns")
 
 
 The reason this is implementation is called DAQ controlled is because the DAQ clock cycles are utilized to set the total time that data is collected. This is in juxtaposition to triggering twice with the sequence generator and utilizing buffers to count the cycles. The method can be outlined in the graphs below. 
@@ -46,8 +63,6 @@ This method of compensation will affect how short of a pulse we can measure but 
 
 # Fundamental Limitations
 The national instruments' photon counter has a fundamental limit associated with the daq clock. This can be visualized below where we see a stepping function. The Clock that is input into the daq is a 20MHz signal from the SRS and we can see that the counts increase by one roughly every clock cycle. 
-
-For the NI PXIe-6363 this corresponds to a counting limit of 25M Samples per second and a minimum dwell time of 150ns with 25ns bin spacing
 
 ![ni_daq_dwell_time_20MHz](https://github.com/user-attachments/assets/c8fd8208-c404-480d-a484-d12095059781)
 
