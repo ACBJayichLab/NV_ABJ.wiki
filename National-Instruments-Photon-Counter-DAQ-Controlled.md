@@ -48,7 +48,7 @@ If you would like to make a similar plot to test your daq you can use a similar 
     port = "port0"
 
     
-    photon_counter = NationalInstrumentsPhotonCounter(device_name=device_name,
+    photon_counter = NationalInstrumentsPhotonCounterDaqControlled(device_name=device_name,
                                    counter_pfi=counter_pfi,
                                    trigger_pfi=trigger_pfi)
 
