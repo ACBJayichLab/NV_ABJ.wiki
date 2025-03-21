@@ -7,7 +7,7 @@ To implement a counter class you simply need to supply the name of the device, t
     trigger_pfi = "pfi2"
 
     
-    photon_counter = NationalInstrumentsPhotonCounter(device_name=device_name,
+    photon_counter = NationalInstrumentsPhotonCounterDaqControlled(device_name=device_name,
                                    counter_pfi=counter_pfi,
                                    trigger_pfi=trigger_pfi)
 
