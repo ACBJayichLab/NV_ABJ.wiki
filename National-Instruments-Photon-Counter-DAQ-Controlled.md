@@ -31,6 +31,13 @@ If you want to return per second on the trigger
 # Photon Counter Physical Implementation
 ![signal_timing](https://github.com/user-attachments/assets/abeaf92e-903b-4e03-8fad-0f6775901e80)
 
+In clock cycle 2 we see that the trigger is on and we should start taking the data at clock cycle 3 we begin our acquisition and we can count a total of two rising edges for the photons so the daq is able to report two counts of photons during the 6 cycles of acquisition. This should illustrate that timing is a source of error because the actual photon rate is not 1/3 the daq clock but 1/2 the daq clock speed. If we want to reduce this specific counting error we can take the same duration of data repeatedly and average out. This will however not remove the fundamental issue of counting on the daq cycles. If the photons come at the end of the counting we will consistently measure on photon less than we want to. This may average out to be near the expected value but will in fact always be less. To compensate for this we actually should add one additional cycle to the acquisition time allowing the acquisition time this will allow us to measure the trailing photon for a given dwell time making the center of the Gaussian of points collected no longer below the actual but on the actual number of photons counted. This effect is below where 3 photons are measured during the acquisition time. 
+
+![signal_timing_with_compensated_cycle](https://github.com/user-attachments/assets/c10705c4-5e9e-4433-a497-e1f774284c35)
+
+This method of compensation will affect how short of a pulse we can measure but the benefits appear to outweigh any cons associated with this implementation method. 
+
+
 # Fundamental Limitations
 The national instruments' photon counter has a fundamental limit associated with the daq clock. This can be visualized below where we see a stepping function. The Clock that is input into the daq is a 20MHz signal from the SRS and we can see that the counts increase by one roughly every clock cycle. 
 
