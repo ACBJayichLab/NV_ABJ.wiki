@@ -73,10 +73,10 @@ If you would like to make a similar plot to test your daq you can use a similar 
     plt.show()
 
 The other part we must be aware of is the fact that dwell time and measurable frequency are linked. The shorter the dwell time the lower the frequency you can accurately measure and we will start to see binning occur when there isn't averaging. Below we can see this affect for a 1-50MHz sweep using an SG384 and the measured counts per second using the National Instruments Daq. The ideal case is a 45 degree line where we see the same frequency as what we input. We also observe aliasing occur at the clock frequency of the DAQ which is 100 MHz. TO Avoid aliasing this is why National Instruments limits sampling to a 20 MHz clock. 
+
 ![ni_10ms_dwell_frequency_sweep](https://github.com/user-attachments/assets/6d3065d3-1c21-443e-9352-64558a5f1e1f)
 ![ni_1ms_dwell_frequency_sweep](https://github.com/user-attachments/assets/c598fbf4-e16d-43e0-b924-bd99c5e2744e)
 ![ni_0_5_ms_dwell_frequency_sweep](https://github.com/user-attachments/assets/b33287c4-b980-490c-8393-2173ca57b1a8)
-
 
 The above plots were made using the code below
 
@@ -100,6 +100,8 @@ The above plots were made using the code below
     plt.title("Measuring Daq Counting Limit 0.5 ms Sample Time")
     plt.show()
 
+As we can see as the dwell time is lowered the binning is exaggerated with the amount of step functions. We can also see the solution because the points overlap. This means we can solve this by averaging down with the assumption that there is a Gaussian error centered at the actual value allowing for the actual value to emerge. 
+
 If we want to improve our resolution we can take an average using the code below we sweep the same frequency range but average at each frequency for 100 times 
 
     sg = SG380.make_gpib_connection("GPIB0::27::INSTR")
@@ -116,9 +118,6 @@ If we want to improve our resolution we can take an average using the code below
             counts = photon_counter.get_counts_per_second(500)
             counts_ave[i] = counts
 
-![ni_0_5_ms_dwell_frequency_sweep_100_averages](https://github.com/user-attachments/assets/1c819bd8-fd6f-4c3d-b056-7493a58018cb)
-
-
         counts_per_second[index] = np.mean(counts_ave)
     
     plt.scatter(frequency_list/pow(10,6),counts_per_second/pow(10,6))
@@ -127,3 +126,7 @@ If we want to improve our resolution we can take an average using the code below
     plt.title("Measuring Daq Counting Limit 0.5 ms Sample Time 100 Averages")
     plt.show()
 
+
+![ni_0_5_ms_dwell_frequency_sweep_100_averages](https://github.com/user-attachments/assets/1c819bd8-fd6f-4c3d-b056-7493a58018cb)
+
+Here, we can see that the same dwell time of 500 ns leads to a smoother count that is almost identical to a longer dwell time. This points to a fundamental limit in the hardware which may require a higher amount of average than initially anticipated when just looking at the physics of the NV. This also means that if we have a short dwell time required and a not-very bright source we will have to average for more runs, if we have an overly bright source (~20Mcount/s) we will run into aliasing when taking data and our counts can appear to be lower than expected. This will not be solved by averaging and can be seen in the non-linear aspects of the above plots 
