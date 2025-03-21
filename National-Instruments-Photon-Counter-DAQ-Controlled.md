@@ -35,7 +35,12 @@ The national instruments' photon counter has a fundamental limit associated with
 
 For the NI PXIe-6363 this corresponds to a counting limit of 25M Samples per second and a minimum dwell time of 150ns with 25ns bin spacing
 
-![ni_daq_dwell_time](https://github.com/user-attachments/assets/6a88f0a7-cb04-4cf9-a2e8-42f69b9fb623)
+![ni_daq_dwell_time_20MHz](https://github.com/user-attachments/assets/c8fd8208-c404-480d-a484-d12095059781)
+
+You may be tempted to think that a higher frequency will allow you to have a lower resolution timing. This is not the case unfortunately as we increase to 30MHz we can see the binning has stayed consistently with the National Instruments clock frequency. 
+
+![ni_daq_dwell_time_30MHz](https://github.com/user-attachments/assets/0618bdc8-006e-4927-ad0a-ff6dc437260a)
+
 
 If you would like to make a similar plot to test your daq you can use a similar code snippet as below. It creates a photon counter and increments it every 5ns from 150ns to 600ns 
 
