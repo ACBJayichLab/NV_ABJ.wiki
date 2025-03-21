@@ -19,7 +19,7 @@
 
 [`PhotonCounters`](place_holder.com)
 
-[`NationalInstrumentsPhotonCounter`](https://github.com/ACBJayichLab/NV_ABJ/wiki/National-Instruments-Photon-Counter)
+[`NationalInstrumentsPhotonCounterDaqControlled`](https://github.com/ACBJayichLab/NV_ABJ/wiki/National-Instruments-Photon-Counter)
 </p>
 </details>
 </details>
