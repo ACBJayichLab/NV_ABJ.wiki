@@ -25,6 +25,8 @@ If you are running a repeated triggered event such as with a sequence that's rep
 
 If you want to return per second on the trigger 
 
+    counts_per_sec = photon_counter.get_counts_per_second_when_triggered(dwell_time_nano_seconds=150,number_of_data_taking_cycles=10)
+
 
 # Photon Counter Physical Implementation
 
