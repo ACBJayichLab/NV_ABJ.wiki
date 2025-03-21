@@ -29,6 +29,10 @@ If you want to return per second on the trigger
 
 
 # Photon Counter Physical Implementation
+Because this relies on two functionalities there are two clocks that matter. There is the daq clock that will determine the max sample rate and the minimum sample time known as the maximum analog out of the daq, then there is the clock that will determine the step resolution also known as the maximum timebase of the daq. 
+
+
+
 The reason this is implementation is called DAQ controlled is because the DAQ clock cycles are utilized to set the total time that data is collected. This is in juxtaposition to triggering twice with the sequence generator and utilizing buffers to count the cycles. The method can be outlined in the graphs below. 
 
 ![signal_timing](https://github.com/user-attachments/assets/abeaf92e-903b-4e03-8fad-0f6775901e80)
