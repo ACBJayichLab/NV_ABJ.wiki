@@ -29,6 +29,7 @@ If you want to return per second on the trigger
 
 
 # Photon Counter Physical Implementation
+## Base Resolution and Sample Counts 
 Because this relies on two functionalities there are two clocks that matter. There is the daq clock that will determine the max sample rate and the minimum sample time known as the maximum analog out of the daq, then there is the clock that will determine the step resolution also known as the maximum timebase of the daq. If you would like to find this out you can use the code below for a NI PXIe-6363 there is a base clock of 100MHz, and a sample clock of 20MHz. This corresponds to a sampling max of 20 mega count per second, minimum timing of 150ns, and a minimum clock resolution of 20ns. 
 
     import nidaqmx
@@ -50,8 +51,14 @@ Because this relies on two functionalities there are two clocks that matter. The
     print(f"Timing resolution {2*pow(10,9)/daq_clock} ns")
 
 
-The reason this is implementation is called DAQ controlled is because the DAQ clock cycles are utilized to set the total time that data is collected. This is in juxtaposition to triggering twice with the sequence generator and utilizing buffers to count the cycles. The method can be outlined in the graphs below. 
+The reason this is implementation is called DAQ controlled is because the DAQ clock cycles are utilized to set the total time that data is collected. This is in juxtaposition to triggering twice with the sequence generator and utilizing buffers to count the cycles. The method can be outlined in the graphs below. Looking first at the internal measurement with the graph below we can see that the clock cycles of the daq are higher than the sample rate. To be a valid sample time we must have at least three clock cycles of time this corresponds to a 2 cycle on off where the first one can't trigger it. 
+![daq_cycles_to_resolution](https://github.com/user-attachments/assets/b9521529-ce70-41ba-8c1d-053d13379ca6)
 
+This also can show you why we can't have a resolution better than that of the clock on the daq. This is because we can't subdivide the clock speed to be less putting a hard physical limit on it. The buffered approach can average out the minimum resolution of the daq but it is a weighted average which you can post process too if you want to know the counts for a resolution between that of the daq. This method of implementation in the code simply makes it more apparent this is the case.
+
+
+## Triggered Output
+When we want to trigger the counts we need to send in a pulse this is for synchronization and we can see how there will be an associated delay in the signal
 ![signal_timing](https://github.com/user-attachments/assets/abeaf92e-903b-4e03-8fad-0f6775901e80)
 
 In clock cycle 2 we see that the trigger is on and we should start taking the data at clock cycle 3 we begin our acquisition and we can count a total of two rising edges for the photons so the daq is able to report two counts of photons during the 6 cycles of acquisition. This should illustrate that timing is a source of error because the actual photon rate is not 1/3 the daq clock but 1/2 the daq clock speed. If we want to reduce this specific counting error we can take the same duration of data repeatedly and average out. This will however not remove the fundamental issue of counting on the daq cycles. If the photons come at the end of the counting we will consistently measure on photon less than we want to. This may average out to be near the expected value but will in fact always be less. To compensate for this we actually should add one additional cycle to the acquisition time allowing the acquisition time this will allow us to measure the trailing photon for a given dwell time making the center of the Gaussian of points collected no longer below the actual but on the actual number of photons counted. This effect is below where 3 photons are measured during the acquisition time. 
