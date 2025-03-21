@@ -31,13 +31,13 @@ If you want to return per second on the trigger
 # Photon Counter Physical Implementation
 
 # Fundamental Limitations
-The national instruments photon counter has a fundamental limit associated with the daq clock. This can be visualized below where we see a stepping function. The Clock that is input into the daq is a 20MHz signal from the SRS and we can see that the counts increase by one roughly every clock cycle. 
+The national instruments' photon counter has a fundamental limit associated with the daq clock. This can be visualized below where we see a stepping function. The Clock that is input into the daq is a 20MHz signal from the SRS and we can see that the counts increase by one roughly every clock cycle. 
 
-For the NI PXIe-6361 this corresponds to a counting limit of 25M Samples per second and a minimum dwell time of 150ns with 25ns bin spacing
+For the NI PXIe-6363 this corresponds to a counting limit of 25M Samples per second and a minimum dwell time of 150ns with 25ns bin spacing
 
 ![ni_daq_dwell_time](https://github.com/user-attachments/assets/6a88f0a7-cb04-4cf9-a2e8-42f69b9fb623)
 
-If you would like to make a similar plot to test your daq you can use a similar code snippet as below. It creates a photon counter and increments it every 5ns from 150ns to 600ns
+If you would like to make a similar plot to test your daq you can use a similar code snippet as below. It creates a photon counter and increments it every 5ns from 150ns to 600ns 
 
 
 
@@ -129,4 +129,4 @@ If we want to improve our resolution we can take an average using the code below
 
 ![ni_0_5_ms_dwell_frequency_sweep_100_averages](https://github.com/user-attachments/assets/1c819bd8-fd6f-4c3d-b056-7493a58018cb)
 
-Here, we can see that the same dwell time of 500 ns leads to a smoother count that is almost identical to a longer dwell time. This points to a fundamental limit in the hardware which may require a higher amount of average than initially anticipated when just looking at the physics of the NV. This also means that if we have a short dwell time required and a not-very bright source we will have to average for more runs, if we have an overly bright source (~20Mcount/s) we will run into aliasing when taking data and our counts can appear to be lower than expected. This will not be solved by averaging and can be seen in the non-linear aspects of the above plots 
+Here, we can see that the same dwell time of 500 ns leads to a smoother count that is almost identical to a longer dwell time. This points to a fundamental limit in the hardware which may require a higher amount of average than initially anticipated when just looking at the physics of the NV. This also means that if we have a short dwell time required and a not-very bright source we will have to average for more runs, if we have an overly bright source (~20Mcount/s) we will run into aliasing when taking data and our counts can appear to be lower than expected. This will not be solved by averaging and can be seen in the non-linear aspects of the above plots. We can also see that in the first test to determine the minimum resolution with a fixed frequency by averaging over many counts we do not improve the bin resolution leaving the graph choppy instead of a smooth 45 degree line.
