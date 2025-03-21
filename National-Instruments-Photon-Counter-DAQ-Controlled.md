@@ -72,3 +72,58 @@ If you would like to make a similar plot to test your daq you can use a similar 
     plt.title("Average Counts per Dwell Time")
     plt.show()
 
+The other part we must be aware of is the fact that dwell time and measurable frequency are linked. The shorter the dwell time the lower the frequency you can accurately measure and we will start to see binning occur when there isn't averaging. Below we can see this affect for a 1-50MHz sweep using an SG384 and the measured counts per second using the National Instruments Daq. The ideal case is a 45 degree line where we see the same frequency as what we input. We also observe aliasing occur at the clock frequency of the DAQ which is 100 MHz. TO Avoid aliasing this is why National Instruments limits sampling to a 20 MHz clock. 
+![ni_10ms_dwell_frequency_sweep](https://github.com/user-attachments/assets/6d3065d3-1c21-443e-9352-64558a5f1e1f)
+![ni_1ms_dwell_frequency_sweep](https://github.com/user-attachments/assets/c598fbf4-e16d-43e0-b924-bd99c5e2744e)
+![ni_0_5_ms_dwell_frequency_sweep](https://github.com/user-attachments/assets/b33287c4-b980-490c-8393-2173ca57b1a8)
+
+
+The above plots were made using the code below
+
+    sg = SG380.make_gpib_connection("GPIB0::27::INSTR")
+    sg.turn_on_signal()
+
+    frequency_list = np.linspace(1_000_000,50_000_000,500)
+    counts_per_second  = np.zeros(len(frequency_list))
+
+    for index, frequency in enumerate(frequency_list):
+
+        sg.set_frequency_hz(frequency)
+        photon_counter = NationalInstrumentsPhotonCounterDaqControlled("PXI1Slot4","pfi0","pfi2")
+        counts = photon_counter.get_counts_per_second(500)
+
+        counts_per_second[index] = counts
+    
+    plt.scatter(frequency_list/pow(10,6),counts_per_second/pow(10,6))
+    plt.xlabel("Signal Generator Frequency Input (MHz)")
+    plt.ylabel("NI Measured Mega Counts Per Second")
+    plt.title("Measuring Daq Counting Limit 0.5 ms Sample Time")
+    plt.show()
+
+If we want to improve our resolution we can take an average using the code below we sweep the same frequency range but average at each frequency for 100 times 
+
+    sg = SG380.make_gpib_connection("GPIB0::27::INSTR")
+    sg.turn_on_signal()
+
+    frequency_list = np.linspace(1_000_000,50_000_000,500)
+    counts_per_second  = np.zeros(len(frequency_list))
+
+    for index, frequency in enumerate(frequency_list):
+        counts_ave = np.zeros(100)
+        for i, v in enumerate(counts_ave):
+            sg.set_frequency_hz(frequency)
+            photon_counter = NationalInstrumentsPhotonCounterDaqControlled("PXI1Slot4","pfi0","pfi2")
+            counts = photon_counter.get_counts_per_second(500)
+            counts_ave[i] = counts
+
+![ni_0_5_ms_dwell_frequency_sweep_100_averages](https://github.com/user-attachments/assets/1c819bd8-fd6f-4c3d-b056-7493a58018cb)
+
+
+        counts_per_second[index] = np.mean(counts_ave)
+    
+    plt.scatter(frequency_list/pow(10,6),counts_per_second/pow(10,6))
+    plt.xlabel("Signal Generator Frequency Input (MHz)")
+    plt.ylabel("NI Measured Mega Counts Per Second")
+    plt.title("Measuring Daq Counting Limit 0.5 ms Sample Time 100 Averages")
+    plt.show()
+
