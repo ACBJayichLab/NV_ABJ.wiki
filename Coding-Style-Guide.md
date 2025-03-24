@@ -15,5 +15,6 @@ When possible for abstract functions and definitions keep all units in base SI u
 - Fluid amount = Liter (l)
 
 # Labeling 
-- Classes are labeled with PascalCase where the start of a new word is capitalized and there is no space 
-- Variables, files, and functions are labeled using snake_case where everything is lower case and spaces are denoted by underscores 
+This is so we can be able to tell what we are dealing with immediately and have some expectation on what should happen 
+- Classes are labeled with `PascalCase` where the start of a new word is capitalized and there is no space 
+- Variables, files, and functions are labeled using `snake_case` where everything is lower case and spaces are denoted by underscores 
