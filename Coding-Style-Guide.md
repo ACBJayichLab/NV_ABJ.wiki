@@ -10,6 +10,7 @@ When possible for abstract functions and definitions keep all units in base SI u
 - Mass = Kilograms (kg)
 - Temperature = Kelvin (k)
 - Current = Amps (a)
+- Voltage = Volts (v)
 - Luminous Intensity = Candella (cd)
 - Chemical Amount = Mole (mol)
 - Fluid amount = Liter (l)
