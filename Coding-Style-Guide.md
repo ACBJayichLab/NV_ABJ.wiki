@@ -13,3 +13,7 @@ When possible for abstract functions and definitions keep all units in base SI u
 - Luminous Intensity = Candella (cd)
 - Chemical Amount = Mole (mol)
 - Fluid amount = Liter (l)
+
+# Labeling 
+- Classes are labeled with PascalCase where the start of a new word is capitalized and there is no space 
+- Variables, files, and functions are labeled using snake_case where everything is lower case and spaces are denoted by underscores 
