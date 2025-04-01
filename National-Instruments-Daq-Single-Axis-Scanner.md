@@ -1,3 +1,7 @@
+# Importing 
+`from NV_ABJ.hardware_interfaces.scanner.ni_daq_scanner.ni_daq_scanner import *`
+
+# Code Examples
 There are two types of scanners that are intended to be attached to this. One where we monitor the voltage with a reading channel and another where we assume the voltage is reached and the desired location is set. This would be the difference between using an FSM and a piezo electric positioner. The FSM we simply assume reaches the end position but the positioner we would like to monitor.
 
     conversion_volts_per_meter_setting:float
