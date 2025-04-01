@@ -22,8 +22,8 @@ To use this package once you have installed it you simply need to use `from NV_A
 ## Third Party warning 
 Be aware some of the applications of this code requires a third party command line interface. The practical affect is if you are running one of the following scripts for your hardware you need to add certain folders to your environment variables. Depending on your coding ide you may need to restart the computer to have the added environment variables paths take affect. To test your commands you will have to open a new command prompt after setting the variable. [Adding environment variables on windows 10](https://www.architectryan.com/2018/03/17/add-to-the-path-on-windows-10/)
 
-* SpbiclPulseBlaster, You must link to the spin core folder containing `spbicl.exe` usually located at `C:\SpinCore\SpinAPI\interpreter`. You can test this works by typing in `spbicl` into your command prompt and checking windows recognizes the command 
-* CacliJpe - You must link to the folder containing `cacli.exe` and the associated `*.dll` file usually `JpeCpscLIDLL.dll` but it depends on your version. Use `cacli /USB` to list the attached devices and check the commands work
+* SpbiclPulseBlaster, You must link to the spin core folder containing `spbicl.exe` usually located at `C:\SpinCore\SpinAPI\interpreter`. You can test this works by typing in `spbicl` into your command prompt and checking windows recognizes the command. Installed from [Spin Core](https://www.spincore.com/support/spinapi/)
+* CacliJpe - You must link to the folder containing `cacli.exe` and the associated `*.dll` file usually `JpeCpscLIDLL.dll` but it depends on your version. Use `cacli /USB` to list the attached devices and check the commands work. Install the correct version from [JPE Cryogenics](https://www.jpe-innovations.com/cryo-uhv-products/cryo-positioning-systems-controller/)
 
 # Adding Code
 
