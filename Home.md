@@ -1,4 +1,4 @@
-Welcome to the NV_ABJ wiki glad you're joining the userbase!
+Welcome to the NV_ABJ wiki glad you're joining!
 
 
 
