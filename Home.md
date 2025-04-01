@@ -19,6 +19,12 @@ It is also recommended to use a python package manager such as [Anaconda](https:
 
 To use this package once you have installed it you simply need to use `from NV_ABJ import *` which by default will not import any hardware classes but will import the abstract hardware classes, units, and experimental logic. If you don't want all of this imported you can import them separately by using `import NV_ABJ` to get the package and call the path to the specific function you are interested in or import using the absolute path. This may look like `from NV_ABJ.hardware_interfaces.signal_generator.sg380.sg380 import *` which imports the signal generator class that interfaces with a SG380 made by SRS.
 
+## Third Party warning 
+Be aware some of the applications of this code requires a third party command line interface. The practical affect is if you are running one of the following scripts for your hardware you need to add certain folders to your environment variables. Depending on your coding ide you may need to restart the computer to have the added environment variables paths take affect. To test your commands you will have to open a new command prompt after setting the variable. [Adding environment variables on windows 10](https://www.architectryan.com/2018/03/17/add-to-the-path-on-windows-10/)
+
+* SpbiclPulseBlaster, You must link to the spin core folder containing `spbicl.exe` usually located at `C:\SpinCore\SpinAPI\interpreter`. You can test this works by typing in `spbicl` into your command prompt and checking windows recognizes the command 
+* CacliJpe - You must link to the folder containing `cacli.exe` and the associated `*.dll` file usually `JpeCpscLIDLL.dll` but it depends on your version. Use `cacli /USB` to list the attached devices and check the commands work
+
 # Adding Code
 
 To add code to the data base because we want to keep it widely applicable. In the ideal case the experimental logic and analysis would not change between systems but we have different hardware so we want to make sure we follow the abstract classes guidelines when updating code. This provides a framework of expected functionality. An example of this is driving the NV using a SRS SG384 signal generator which generates a sine wave that has a frequency and an amplitude but we could reasonably also use a arbitrary wave generator(AWG) can also fulfill this requirement and experimentally we want this to be interchangeable without requiring a rewrite of the experimental logic. 
