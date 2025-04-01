@@ -12,7 +12,7 @@ To install this repository make sure to install python on the system. It is reco
 It is also recommended to use a python package manager such as [Anaconda](https://www.anaconda.com/download/success) this will allow you to maintain different python environments if needed and make updating packages and python a little easier. 
 
 1. Download the repository either by using a git client allowing you to update periodically or as a zip file
-2. Open the python file labeled installer. This will create a temporary folder in your computer and install the files into your Python pip library. 
+2. Open the python file labeled `nv_abj_installer.py`. This will create a temporary folder in your computer and install the files into your Python pip library. 
  > a. This is a python package if you wish to install the package in a different way the core functionality is located in the `NV_ABJ` folder
 
 # Using the Package 
