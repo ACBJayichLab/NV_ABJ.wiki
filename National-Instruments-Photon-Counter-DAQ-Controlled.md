@@ -1,3 +1,6 @@
+# Importing
+`from NV_ABJ.hardware_interfaces.photon_counter.ni_daq_counters.ni_photon_counter_daq_controlled import *`
+
 # Code Examples 
 
 To implement a counter class you simply need to supply the name of the device, the counter port, and the trigger port
