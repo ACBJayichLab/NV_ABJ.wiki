@@ -1,18 +1,4 @@
-A signal generator is any piece of hardware that has the properties below 
-
-* Able to set a frequency
-* Able to set a power
-* Turning on signal
-* Turning off signal 
-* A set duration of a signal
-
-Either through native implementation or software it is also expected that a signal generator class can have the following functionality 
-
-* Getting the current frequency 
-* Getting the current power 
-* Sending a list of frequencies (first index of the list will begin once frequency list is loaded) 
-* Triggering to next frequency in the list 
-* Returning a list of frequencies that have been loaded 
+A microwave source in this case is most closely linked to anything that we use to supply RF to the nitrogen vacancy. This may mean that other microwave sources don't fall into this abstract class it may also mean that more than one item makes the microwave source. For example, we consider the microwave source in most experiments to be the SG384 but in this use case we really should consider the microwave source to be the SG384 and the microwave switch. This is because the microwave switch adds the functionality of duration control which is essential for driving the nitrogen vacancy correctly. The microwave switch is also not necessary for experiments using triggered arbitrary wave generators but these devices fulfill the same roll so the class needs to specify the necessary components for the devices in use. 
 
 # Required Abstract Functionality
 For a class to be a microwave source you have to use the abstract `MicrowaveSource` class as a sub class for the module. By importing this abstract class as a subclass you will not be able to create a microwave source without the required functions defined. This doesn't assure the correctness of the code but it does encourage compatibility.
