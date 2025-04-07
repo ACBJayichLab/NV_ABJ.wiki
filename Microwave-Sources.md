@@ -7,92 +7,71 @@ For a class to be a microwave source you have to use the abstract `MicrowaveSour
     class SG380(MicrowaveSource):
 
 ##  frequency_range_hz
-This is meant to return the frequency range of the device as a tuple in Hz. It may be something that is defined by the code and not interfaced from the device or it could be something that is pulled from the device when a new class is instantiated. It is a property function because this is not something that necessarily needs regular updating or computation it should be static through the duration of the class. 
+This is meant to return the frequency range of the device as a tuple in Hz. It may be something that is defined by the code and not interfaced from the device or it could be something that is pulled from the device when a new class is instantiated. It is a property function because this is not something that necessarily needs regular updating or computation it should be static through the duration of the class. (minimum frequency, maximum frequency)
         
     @property
     def frequency_range_hz(self)->tuple[float,float]:
 
 ## power_range_dbm
-    
+This returns in the power range of the device that you are interfacing with as a tuple in dBm (minimum power, maximum power)
+
     @property
     def power_range_dbm(self)->tuple[float,float]:
-        """This takes in the power range of the device that you are interfacing with as a tuple in dBm
-        """
+
 
 ## get_frequency_hz
+This should return the frequency in Hz that the microwave source is set to currently it is okay to have this as a pythonic based function for items like the AWG where the frequency is more set on creation and it might not be running the whole time.
 
     def get_frequency_hz(self)->int:
-        """Returns the frequency of the signal generator in Hz
-        """
-        ...
+
 ## get_power_dbm
+Returns the power in dBm that the microwave source should be at. For items like the SRS SG384 it is appropriate to have this as a get function from the SRS. 
 
     def get_power_dbm(self)->float:
-        """Returns the power of the signal generator in dBm
-        """
-        ...
+
 
 ## generate_sine_wave_hz_dbm
+Generates a microwave source that is set to a specific frequency and amplitude this a general 
 
     def generate_sine_wave_hz_dbm(self,frequency:int,amplitude:float,*args,**kwargs):
-        """Sets a singal frequency on the device in question in Hz
-
-        Args:
-            frequency (float): no return 
-        """
-        pass
 
 ## set_power_dbm
+Sets the power the microwave source should be at in dBm
+
 
     def set_power_dbm(self,power:float):
-        """Sets the signal power in dBm 
 
-        Args:
-            power (float): no return
-        """
-        pass
 
 ## set_frequency_hz
+Sets the frequency in Hz for the microwave source 
 
     def set_frequency_hz(self,frequency_hz:int):
-        """Sets the signal frequency in hz
 
-        Args:
-            frequency_hz (float): no return
-        """
-        pass
 
 ## turn_on_signal
+Turns on the RF signal by default we should not turn on the RF when using a context manger like the `with` keyword. This is because we want to send lists of data or change powers when the microwave source is not outputting to the sample
 
     def turn_on_signal(self):
-        """Turns on the signal source this will map to the specific port in question
-          and does not turn on the device just the signal
-        """
-        pass
+
 
 ## turn_off_signal
+Turns off the microwave sources this should be expected to be called when exiting a context manager like the `with` keyword so that we can expect microwave sources stay off when not being interfaced with 
 
     def turn_off_signal(self):
-        """This turns off the signal source and will not turn off the device 
-        """
-        pass 
+
 
 ## load_frequency_list_hz
+This is meant to be a command to load a frequency list to a device if the device can't do this it can be implemented using the set frequency and saving the list as a property to the class triggering you can just iterate through the list 
     
     def load_frequency_list_hz(self,frequency_list:list):
-        """This is meant to be a command to load a frequency list to a device if the device can't do this it can be implemented using the set frequency
-            and saving the list as a property to the class triggering you can just iterate through the list 
-        """
-        pass
-## get_frequency_list_hz
 
+## get_frequency_list_hz
+returns the frequency list currently loaded
+    
     def get_frequency_list_hz(self)->list:
-        """returns the frequency list currently loaded 
-        """
-        ...
+
 
 ## iterate
+This will iterate through the loaded frequency list essentially setting the current frequency to the triggered values
+
     def iterate(self):
-        """This will iterate through the loaded frequency list essentially setting the current frequency to the triggered values
-        """
-        pass
