@@ -14,8 +14,82 @@ Either through native implementation or software it is also expected that a sign
 * Triggering to next frequency in the list 
 * Returning a list of frequencies that have been loaded 
 
-Utilizing a microwave source can be done as follows where the SG380 series is the example. We want to be able to control all the aspects of the signal
+# Required Abstract Classes 
+For a class to be a microwave source you have to use the abstract MicrowaveSource class as a sub class for the module. 
+The base functions that need to be implemented into a microwave source are below
 
-# Configuration
+# Importing abstract classes 
+from NV_ABJ import MicrowaveSource
+class SG380(MicrowaveSource):
 
-# Code Examples
+    @property
+    def frequency_range_hz(self)->tuple[float,float]:
+        """This is meant to take in the frequency range of the device as a tuple in Hz
+        """
+        ...
+    
+    @property
+    def power_range_dbm(self)->tuple[float,float]:
+        """This takes in the power range of the device that you are interfacing with as a tuple in dBm
+        """
+
+    def get_frequency_hz(self)->int:
+        """Returns the frequency of the signal generator in Hz
+        """
+        ...
+    @abstractmethod
+    def get_power_dbm(self)->float:
+        """Returns the power of the signal generator in dBm
+        """
+        ...
+
+    def generate_sine_wave_hz_dbm(self,frequency:int,amplitude:float,*args,**kwargs):
+        """Sets a singal frequency on the device in question in Hz
+
+        Args:
+            frequency (float): no return 
+        """
+        pass
+
+    def set_power_dbm(self,power:float):
+        """Sets the signal power in dBm 
+
+        Args:
+            power (float): no return
+        """
+        pass
+
+    def set_frequency_hz(self,frequency_hz:int):
+        """Sets the signal frequency in hz
+
+        Args:
+            frequency_hz (float): no return
+        """
+        pass
+
+    def turn_on_signal(self):
+        """Turns on the signal source this will map to the specific port in question
+          and does not turn on the device just the signal
+        """
+        pass
+
+    def turn_off_signal(self):
+        """This turns off the signal source and will not turn off the device 
+        """
+        pass 
+    
+    def load_frequency_list_hz(self,frequency_list:list):
+        """This is meant to be a command to load a frequency list to a device if the device can't do this it can be implemented using the set frequency
+            and saving the list as a property to the class triggering you can just iterate through the list 
+        """
+        pass
+
+    def get_frequency_list_hz(self)->list:
+        """returns the frequency list currently loaded 
+        """
+        ...
+
+    def iterate(self):
+        """This will iterate through the loaded frequency list essentially setting the current frequency to the triggered values
+        """
+        pass
