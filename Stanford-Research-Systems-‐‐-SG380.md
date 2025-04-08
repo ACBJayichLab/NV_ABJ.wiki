@@ -18,5 +18,29 @@ The GPIB address above should be replaced with the address you are using for you
 For the channel, you can define it as SG380Channels.n_type or SG380Channels.bnc to select the N-Type or BNC respectively.
 
 # Using the SG380 as a Microwave Source
+Because this is a connected device you have the option to use a context manager which is recommend. This generally will appear as below.
+
+      with microwave_source:
+           microwave_source.set_frequency_hz(2.87e9)
+           microwave_source.set_power_dbm(-15)
+           microwave_source.turn_signal_on()
+           # Your experimental code here 
+
+This should be noted that you can achieve the same functionality using the below 
+     
+      with microwave_source:
+           microwave_source.generate_sine_wave_hz_dbm(frequency_hz = 2.87e9, power_dbm = -15)
+           microwave_source.turn_signal_on()
+           # Your experimental code here 
+
+This may appear a bit more clunky but if you're writing experimental logic this will be a better fit allowing us to define additional key words that are used by different instruments like an AWG may need the keyword "duration_s" to tell the function how long specifically to set the frequency for because a microwave switch is not needed for the implementation. 
+
+You may also interface the SG380 without a context manager. Because the context manager on close will turn off the signal this is to make sure when we are running an experimental code the microwave source turns off reliably to avoid any issues of thermal heating or damaging the sample. Because of this the following method is possible but not recommended. 
+
+    microwave_source.make_connection()
+    microwave_source.generate_sine_wave_hz_dbm(frequency_hz = 2.87e9, power_dbm = -15)
+    microwave_source.turn_signal_on()
+    # Your experimental code here
+    microwave_source.close_connection() 
 
 # All Available Commands 
