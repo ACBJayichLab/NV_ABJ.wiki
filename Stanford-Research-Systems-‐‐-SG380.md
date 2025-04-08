@@ -80,11 +80,10 @@ This function generates the RF signal using the frequency and power. It will als
 
 `sg380.generate_sine_wave_hz_dbm(frequency_hz,power_dbm)`
 
-Inputs
 ***
 
-* frequency_hz:int = input frequency in Hz 
-*  power_dbm:float = input power in dBm
+* frequency_hz(int) = input frequency in Hz 
+*  power_dbm(float) = input power in dBm
 
 ***
 
