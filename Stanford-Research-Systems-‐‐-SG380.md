@@ -60,7 +60,7 @@ Connects to the configured device. Clears any warnings, creates a pyvisa class a
 ## Close Connection
 This is used to close the connection to the SG380. It starts by turning off any outputting signal and then closes the resource manager and class for the configured SG380.
 
-    `sg380.close_connection()`
+`sg380.close_connection()`
 
 ## Frequency Range
 The frequency range for this device is created when connected and depends on the device. It is hard codded based on the specifications of the SG380 series rather than retrieved from the device. This will return a tuple (minimum frequency, maximum frequency)
