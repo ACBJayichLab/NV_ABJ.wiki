@@ -79,14 +79,8 @@ This function generates the RF signal using the frequency and power. It will als
 > This function should be the main method used for experimental logic as it is meant to be able to take in other key word arguments that are not relevant to the operation of the SG380
 
 `sg380.generate_sine_wave_hz_dbm(frequency_hz,power_dbm)`
-
-***
-
 * frequency_hz(int) = input frequency in Hz 
 *  power_dbm(float) = input power in dBm
-
-***
-
 
 ## Set Frequency Hz     
     def set_frequency_hz(self,frequency_hz:int):
