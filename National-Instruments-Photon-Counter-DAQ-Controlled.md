@@ -16,13 +16,13 @@ To implement a counter class you simply need to supply the name of the device, t
 
 List of all possible inputs 
 
-* device_name (str): name of the national instruments device for example "PXI1Slot4"
-* counter_pfi (str): This is the counter signal that the photon counter is attached to traditionally we attach to "pfi0" on the device_name
-* trigger_pfi (str): This is used by the sequence synchronizer so that we can take data for a prescribed time this is usually "pfi#" implemented by using BNC into user# and on the terminal block connecting user# to pfi#
-* ctr (str, optional): This is a counter used by the daq. If you have multiple counters running simultaneously on the same device you may need to change this to an available "ctr#". Defaults to "ctr0".
-* port (str, optional): This is a digital internal port for counting cycles. If you have multiple counters running simultaneously on the same device you may need to change this to an available "port#". Defaults to "port0".
-* number_of_clock_cycles (int, optional): This is the number of clock cycles when sampling data. Defaults to 2.
-* timeout_waiting_for_data (float, optional): This is how long the daq will wait for a trigger in this case the trigger is internal and will be activated once loaded. Defaults to 60.
+* **device_name (str):** name of the national instruments device for example "PXI1Slot4"
+* **counter_pfi (str):** This is the counter signal that the photon counter is attached to traditionally we attach to "pfi0" on the device_name
+* **trigger_pfi (str):** This is used by the sequence synchronizer so that we can take data for a prescribed time this is usually "pfi#" implemented by using BNC into user# and on the terminal block connecting user# to pfi#
+* **ctr (str, optional):** This is a counter used by the daq. If you have multiple counters running simultaneously on the same device you may need to change this to an available "ctr#". Defaults to "ctr0".
+* **port (str, optional):** This is a digital internal port for counting cycles. If you have multiple counters running simultaneously on the same device you may need to change this to an available "port#". Defaults to "port0".
+* **number_of_clock_cycles (int, optional):** This is the number of clock cycles when sampling data. Defaults to 2.
+* * timeout_waiting_for_data (float, optional): This is how long the daq will wait for a trigger in this case the trigger is internal and will be activated once loaded. Defaults to 60.
 
 
 To get the counts of a singular count for a dwell time you can call get_counts_raw function 
