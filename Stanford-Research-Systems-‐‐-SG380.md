@@ -62,26 +62,28 @@ This is used to close the connection to the SG380. It starts by turning off any 
 
 `sg380.close_connection()`
 
-## Frequency Range
+## Frequency Range (property value)
 The frequency range for this device is created when connected and depends on the device. It is hard codded based on the specifications of the SG380 series rather than retrieved from the device. This will return a tuple (minimum frequency, maximum frequency)
   
 `sg380.frequency_range_hz`
 
-## Power Range 
-    
-    @property
-    def power_range_dbm(self):
-        """This takes in the power range of the device that you are interfacing with as a tuple in dBm
-        """
-        return self._power_range_dbm
+## Power Range (property value)
+This returns the power range for the selected sg380 configuration and is a tuple (minimum power, maximum power)
 
-    def generate_sine_wave_hz_dbm(self,frequency:int,amplitude:float,*args,**kwargs):
-        """sets the frequency of the srs 
-        """
-        self.set_power_dbm(amplitude)
-        self.change_frequency(frequency, unit="Hz")
-        self.turn_on_signal()
-    
+`sg380.power_range_dbm`
+
+## Generate Sine Wave
+This function generates the RF signal using the frequency and power. It will also turn on the signal generator making it reliant on the microwave switch for controlling duration. The expected behavior of this call is that the RF signal is primed for use when the sequence generator indicates it is ready. 
+
+> [!IMPORTANT]
+> This function should be the main method used for experimental logic as it is meant to be able to take in other key word arguments that are not relevant to the operation of the SG380
+
+> frequency_hz:int = input frequency in Hz 
+> power_dbm:float = input power in dBm
+
+`sg380.generate_sine_wave_hz_dbm(frequency_hz,power_dbm)`
+
+## Set Frequency Hz     
     def set_frequency_hz(self,frequency_hz:int):
         """Sets the signal frequency in Hz 
         """
