@@ -10,8 +10,8 @@ There are two channels possible to use on the SG380 series either the BNC for lo
 
 **The default for the channel is N-Type** if you would like to change that or explicitly define it you can import SG380Channels from the same folder location.
 
-      SG380(gpib_address = "GPIB0::27::INSTR",
-            channel = SG380Channels.n_type)
+      microwave_source = SG380(gpib_address = "GPIB0::27::INSTR",
+                               channel = SG380Channels.n_type)
 
 The GPIB address above should be replaced with the address you are using for your signal generator it is a string. This module uses `pyvisa` so if you can interface using `pyvisa` that will sufficiently work for the class.
 
