@@ -31,7 +31,7 @@ Because this is a connected device you have the option to use a context manager 
            # Your experimental code here 
 
 This should be noted that you can achieve the same functionality using the below 
-> [!NOTE]
+> [!IMPORTANT]
 > If you are designing a experimental logic that will be applied to multiple systems it is recommend to use the function `generate_sine_wave_hz_dbm` to allow for loading the function with non-relevant keywords that are necessary for other microwave sources.
      
       with microwave_source:
@@ -42,7 +42,7 @@ This should be noted that you can achieve the same functionality using the below
 This may appear a bit more clunky but if you're writing experimental logic this will be a better fit allowing us to define additional key words that are used by different instruments like an AWG may need the keyword "duration_s" to tell the function how long specifically to set the frequency for because a microwave switch is not needed for the implementation. 
 
 You may also interface the SG380 without a context manager. You may want to do this to circumvent the context manager turning off the signal on close. this is to make sure when we are running an experimental code the microwave source turns off reliably to avoid any issues of thermal heating or damaging the sample. 
-> [!IMPORTANT]
+> [!WARNING]
 > Because of this the following method does not provide the error handling of the context manager we want to avoid this use for experimental logic applications
 
     microwave_source.make_connection()
