@@ -31,6 +31,8 @@ Because this is a connected device you have the option to use a context manager 
            # Your experimental code here 
 
 This should be noted that you can achieve the same functionality using the below 
+> [!NOTE]
+> If you are designing a experimental logic that will be applied to multiple systems it is recommend to use the function `generate_sine_wave_hz_dbm` to allow for loading the function with non-relevant keywords that are necessary for other microwave sources.
      
       with microwave_source:
            microwave_source.generate_sine_wave_hz_dbm(frequency_hz = 2.87e9, power_dbm = -15)
