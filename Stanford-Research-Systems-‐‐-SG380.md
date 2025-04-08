@@ -18,7 +18,9 @@ The GPIB address above should be replaced with the address you are using for you
 For the channel, you can define it as SG380Channels.n_type or SG380Channels.bnc to select the N-Type or BNC respectively.
 
 # Using the SG380 as a Microwave Source
-Because this is a connected device you have the option to use a context manager which is recommend. This generally will appear as below.
+Because this is a connected device you have the option to use a context manager which is recommend. This generally will appear as below. 
+[!WARNING]
+The functionality of this class assumes a microwave switch is present before the microwaves are able to be delivered to the sample in question. 
 
       with microwave_source:
            microwave_source.set_frequency_hz(2.87e9)
