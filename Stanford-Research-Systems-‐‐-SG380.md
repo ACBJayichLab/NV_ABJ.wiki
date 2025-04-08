@@ -2,7 +2,7 @@
 This hardware implementation complies with the abstract definitions for a microwave source. It should be functionally compatible for models SG382, SG384, and SG386 however, only the SG384 has been tested so far.
 
 # Importing 
-`from NV_ABJ.hardware_interfaces.microwave_sources.sg380.sg380 import *`
+         from NV_ABJ.hardware_interfaces.microwave_sources.sg380.sg380 import *
 
 # Configuring The Source 
 
