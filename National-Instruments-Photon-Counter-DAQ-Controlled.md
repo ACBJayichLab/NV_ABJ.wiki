@@ -1,5 +1,5 @@
 # Importing
-`from NV_ABJ.hardware_interfaces.photon_counter.ni_daq_counters.ni_photon_counter_daq_controlled import *`
+         from NV_ABJ.hardware_interfaces.photon_counter.ni_daq_counters.ni_photon_counter_daq_controlled import *
 
 # Code Examples 
 
