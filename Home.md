@@ -21,4 +21,10 @@ Be aware some of the applications of this code requires a third party command li
 
 # Using the Package 
 
-To use this package once you have installed it you simply need to use `from NV_ABJ import *` which by default will not import any hardware classes but will import the abstract hardware classes, units, and experimental logic. If you don't want all of this imported you can import them separately by using `import NV_ABJ` to get the package and call the path to the specific function you are interested in or import using the absolute path. This may look like `from NV_ABJ.hardware_interfaces.signal_generator.sg380.sg380 import *` which imports the signal generator class that interfaces with a SG380 made by SRS.
+To use this package once you have installed it you simply need to use `from NV_ABJ import *` which by default will not import any hardware classes but will import the abstract hardware classes, units, and experimental logic. If you don't want all of this imported you can import them separately by using `import NV_ABJ` to get the package and call the path to the specific function you are interested in or import using the absolute path. This may look like `from NV_ABJ.hardware_interfaces.microwave_sources.sg380.sg380 import *` which imports the signal generator class that interfaces with a SG380 made by SRS.
+
+# Creating an Experimental Configuration Module 
+
+# Updating the Modules 
+
+# Using/Making a GUI
