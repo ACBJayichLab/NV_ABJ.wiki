@@ -24,19 +24,22 @@ List of all possible inputs
 * `number_of_clock_cycles (int, optional):` This is the number of clock cycles when sampling data. Defaults to 2.
 * `timeout_waiting_for_data (float, optional):` This is how long the daq will wait for a trigger in this case the trigger is internal and will be activated once loaded. Defaults to 60.
 
-
+## Counts for a Dwell Time Untriggered
 To get the counts of a singular count for a dwell time you can call get_counts_raw function 
 
     counts = photon_counter.get_counts_raw(dwell_time_nano_seconds=150)
 
+## Counts per second for a Dwell Time Untriggered
 To get per seconds just call get_counts_per_second 
 
     counts_per_sec = photon_counter.get_counts_per_second(dwell_time_nano_seconds=150)
 
+## Repeated Counts for a Dwell Time Triggered
 If you are running a repeated triggered event such as with a sequence that's repeated like we traditionally get_counts_raw_when_triggered
 
     counts = photon_counter.get_counts_raw_when_triggered(dwell_time_nano_seconds=150,number_of_data_taking_cycles=10)
 
+## Repeated Counts per second for a Dwell Time Triggered
 If you want to return per second on the trigger 
 
     counts_per_sec = photon_counter.get_counts_per_second_when_triggered(dwell_time_nano_seconds=150,number_of_data_taking_cycles=10)
