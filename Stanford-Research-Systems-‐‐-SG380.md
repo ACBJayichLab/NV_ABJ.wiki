@@ -80,56 +80,42 @@ This function generates the RF signal using the frequency and power. It will als
 
 `sg380.generate_sine_wave_hz_dbm(frequency_hz,power_dbm)`
 * frequency_hz(int) = input frequency in Hz 
-*  power_dbm(float) = input power in dBm
+* power_dbm(float) = input power in dBm
 
 ## Set Frequency Hz     
-    def set_frequency_hz(self,frequency_hz:int):
-        """Sets the signal frequency in Hz 
-        """
-        self.change_frequency(frequency_hz, unit="Hz")
+This function is used to set the frequency of the SG380 it does the parsing to the correct command based on the output port that is specified in the device configuration 
 
-    def get_frequency_hz(self)->float:
-        """sets the frequency of the srs 
-        """
-        return float(self.get_current_frequency())
+`sg380.set_frequency_hz(frequency_hz)`
+* frequency_hz(int) = input frequency in Hz 
 
-    def set_power_dbm(self,amplitude:float):
-        """Sets the signal power in dBm 
-        """
-        match self.channel:
-            case SG380Channels.n_type:
-                self.change_amplitude_n_type(amplitude)
-            case SG380Channels.bnc:
-                self.change_amplitude_bnc(amplitude)
-    
-    def get_power_dbm(self)->float:
-        """Sets the signal power in dBm 
-        """
-        match self.channel:
-            case SG380Channels.n_type:
-                return float(self.get_n_type_amplitude())
-            case SG380Channels.bnc:
-                return float(self.get_bnc_amplitude())
+## Get Frequency Hz
+This function will return a float of the queried frequency in Hz
+ 
+`frequency = sg380.get_frequency_hz()`
 
-    def turn_on_signal(self):
-        """Turns on the signal source this will map to the specific port in question
-          and does not turn on the device just the signal
-        """
-        match self.channel:
-            case SG380Channels.n_type:
-               self.n_type_on()
-            case SG380Channels.bnc:
-                self.bnc_on()
+## Set the Power dBm
+Sets the power in dBm of the sg380 it will use the correct command based on the port indicated in the device configuration
+
+`set_power_dbm(power_dbm)`
+* power_dbm(float) = input power in dBm
+
+## Get the Power in dBm
+This will return a float based on the value of the power queried from the SG380. It will call the correct command based on your device configuration
+
+`power_dbm = sg380.get_power_dbm()`
 
 
-    def turn_off_signal(self):
-        """This turns off the signal source and will not turn off the device 
-        """
-        match self.channel:
-            case SG380Channels.n_type:
-               self.n_type_off()
-            case SG380Channels.bnc:
-                self.bnc_off()
+## Turn on Signal
+This is meant to turn on the RF output from the SG380 calling the correct command based on the device configuration
+
+`sg380.turn_on_signal()`
+
+## Turn Off Signal
+This will turn off the signal to the SG380 based on the device configuration
+
+`sg380.turn_off_signal()`
+
+## Load Frequency List Hz 
 
     def load_frequency_list_hz(self,frequency_list):
         """This is meant to be a command to load a frequency list to a device if the device can't do this it can be implemented using the set frequency
