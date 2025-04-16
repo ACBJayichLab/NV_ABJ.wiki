@@ -1,25 +1,31 @@
-    __all__ = ["CacliJpeCadm2","CacliVersion"]
-    """
-    This is a class that is based on interactions with the provided Cacli.exe file from JPE in order to use this you must add the location of the Cacli.exe
-    folder to the system environment variables for example if you saved it to "C:" you would add "C:" to the system variables path
+`from NV_ABJ. import *` this will import the classes `CacliJpeCadm2` and `CacliVersion`
+    
+This is a class that is based on interactions with the provided Cacli.exe file from JPE in order to use this you must add the location of the Cacli.exe
 
-    This is also only programmed for use with USB at the moment. My LAN connection has never worked unfortunately so I could not program it for general cases
-    """
-    from subprocess import Popen, PIPE
-    import time
-    from enum import IntEnum
+You can download the cacli version on the JPE website from the [Cryo Positioning System Controller Software Section](https://www.jpe-innovations.com/cryo-uhv-products/cryo-positioning-systems-controller/) if the version is not already implemented into the python library. 
 
-    # importing abstract class
-    from NV_ABJ import PositionerSingleAxis
+> ![IMPORTANT]
+> This is not a scanner because this implementation does not assume the use of an encoder or resistive sensor and therefore we have the arbitrary motion of a step 
 
-    class CacliVersion(IntEnum):
-        """These are the different versions of Calci that are used so far and they have slightly different command structures 
-        https://www.jpe-innovations.com/cryo-uhv-products/cryo-positioning-systems-controller/ 
-        find the appropriate version on JPEs website and save the manual and software into the Cacli versions folder 
-        """
-        v4 = 4 # 1038E201410-004, 1038E201406-XXX
-        v6 = 6 # 1038E201905-XX, 1038E201910-XX, 1039E201911-XX
-        v7 = 7 # Firmware not on the list (newer models)
+> ![TIP]
+> To avoid interactions with other third party command line programs it is recommended to keep the the JPE software in its own folder when assigning a environment path variable 
+
+> ![WARNING]
+> This is also only programmed for use with USB at the moment. My LAN connection has never worked unfortunately so I could not program it for general cases
+
+# CacliVersion Enum
+
+This is a classifier class to allow for the selection of different versions you can use this by typing `CacliVersion.v7` or by entering a number into the the version slot when calling a function `version = 7` this is not recommended though.
+
+These are the different versions of Calci that are used so far and they have slightly different command structures. If they have the same command structure you can implement them by adjusting the match functionality in the control module.
+
+If you implement a new version find the appropriate version on JPEs website and save the manual and software into the Cacli versions folder 
+
+| Version Number | Command | Accepted Firmwares |
+|———————————————-|—————————|———————————————————-|
+|4 |`CacliVersion.v4`|1038E201410-004, 1038E201406-XXX|
+|6 |`CacliVersion.v6`|1038E201905-XX, 1038E201910-XX, 1039E201911-XX|
+|7 |`CacliVersion.v7 | Firmwares not listed |
 
     class CacliJpeCadm2(PositionerSingleAxis):
 
