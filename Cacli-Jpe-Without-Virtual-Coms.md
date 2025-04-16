@@ -4,14 +4,14 @@ This is a class that is based on interactions with the provided Cacli.exe file f
 
 You can download the cacli version on the JPE website from the [Cryo Positioning System Controller Software Section](https://www.jpe-innovations.com/cryo-uhv-products/cryo-positioning-systems-controller/) if the version is not already implemented into the python library. 
 
-> ![IMPORTANT]
+> [!IMPORTANT]
 > This is not a scanner because this implementation does not assume the use of an encoder or resistive sensor and therefore we have the arbitrary motion of a step 
 
-> ![TIP]
+> [!TIP]
 > To avoid interactions with other third party command line programs it is recommended to keep the the JPE software in its own folder when assigning a environment path variable 
 
-> ![WARNING]
-> This is also only programmed for use with USB at the moment. My LAN connection has never worked unfortunately so I could not program it for general cases
+>[!WARNING]
+>This is also only programmed for use with USB at the moment. My LAN connection has never worked unfortunately so I could not program it for general cases
 
 # CacliVersion Enum
 
@@ -21,11 +21,32 @@ These are the different versions of Calci that are used so far and they have sli
 
 If you implement a new version find the appropriate version on JPEs website and save the manual and software into the Cacli versions folder 
 
-| Version Number | Command | Accepted Firmwares |
-|———————————————-|—————————|———————————————————-|
-|4 |`CacliVersion.v4`|1038E201410-004, 1038E201406-XXX|
-|6 |`CacliVersion.v6`|1038E201905-XX, 1038E201910-XX, 1039E201911-XX|
-|7 |`CacliVersion.v7 | Firmwares not listed |
+| Version | Command | Accepted Firmwares |
+| --- | --- | --- |
+| 4 | `CacliVersion.v4` | 1038E201410-004, 1038E201406-XXX |
+| 6 | `CacliVersion.v6` | 1038E201905-XX, 1038E201910-XX, 1039E201911-XX |
+| 7 | `CacliVersion.v7`  | Firmwares not listed |
+
+# JPE CADM2 Command
+
+          Jpe_positioner = CacliJpeCadm2(piezo_driver_target:str,piezo_address:int,piezo_stage:str,temperature_kelvin:float,
+                    frequency_hz:int,relative_step_size_percent:float,
+                    torque_factor:int = 1,cacli_version:CacliVersion = CacliVersion.v7,
+                    time_out:float = 0.1,delay_between_attempts_s:int = 5,number_of_attempts:int = 5)
+
+- piezo_driver_target (str): The address of the communication box e.g. 1038E201410-004
+- piezo_address (int): A value between 1 and 6 for where the piezo driver is located in the target device 
+- piezo_stage (str): The type of stage that you are driving e.g. "CS021.Z" you can find available stages with cacli /STAGES match with your type
+- temperature_kelvin (float): Temperature in kelvin of the JPE
+- frequency_hz (int): What frequency the JPE is driven at 
+- relative_step_size_percent (float): This is the relative step 0 to 100% you can reduce vibrations by reducing step size
+- torque_factor (int, optional): For a knob how strongly it is driven. Defaults to 1.
+- cacli_version (CacliVersion, optional): The version of cacli installed on the computer. Defaults to CacliVersion.v7.
+- time_out (float, optional): Some versions don't exit on a move or cause errors this times out of the command window. Defaults to 0.1.
+- delay_between_attempts_s (int, optional): If the command is attempted multiple times delay between attempts. Defaults to 5.
+number_of_attempts (int, optional): How many attempts it will retry the command. This is not done for motion commands incase it moves repeatably. Defaults to 5.
+
+## Move Positioner 
 
     class CacliJpeCadm2(PositionerSingleAxis):
 
@@ -37,18 +58,7 @@ If you implement a new version find the appropriate version on JPEs website and 
                 This treats the JPE as a PositionerSingleAxis class it is for controlling a CADM2 module by JPE
 
             Args:
-                piezo_driver_target (str): The address of the communication box e.g. 1038E201410-004
-                piezo_address (int): A value between 1 and 6 for where the piezo driver is located in the target device 
-                piezo_stage (str): The type of stage that you are driving e.g. "CS021.Z" you can find available stages with cacli /STAGES match with your type
-                temperature_kelvin (float): Temperature in kelvin of the JPE
-                frequency_hz (int): What frequency the JPE is driven at 
-                relative_step_size_percent (float): This is the relative step 0 to 100% you can reduce vibrations by reducing step size
-                torque_factor (int, optional): For a knob how strongly it is driven. Defaults to 1.
-                cacli_version (CacliVersion, optional): The version of cacli installed on the computer. Defaults to CacliVersion.v7.
-                jpe_module (JpeModule, optional): Select the type of module you are running your JPE on 
-                time_out (float, optional): Some versions don't exit on a move or cause errors this times out of the command window. Defaults to 0.1.
-                delay_between_attempts_s (int, optional): If the command is attempted multiple times delay between attempts. Defaults to 5.
-                number_of_attempts (int, optional): How many attempts it will retry the command. This is not done for motion commands incase it moves repeatably. Defaults to 5.
+               
             """
             self.piezo_driver_target = piezo_driver_target
             self.piezo_address = piezo_address
