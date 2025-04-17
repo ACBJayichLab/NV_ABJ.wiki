@@ -48,139 +48,31 @@ number_of_attempts (int, optional): How many attempts it will retry the command.
 
 ## Move Positioner 
 
-    class CacliJpeCadm2(PositionerSingleAxis):
+The move command starts moving an actuator with specified parameters. If an RSM or OEM2 is installed, the actuator position will be tracked automatically if the actuator is fitted with a Resistive Linear Sensor (-RLS option) or Cryo Optical Encoder (-COE option) and connected to one of the channels of the RSM or OEM2 module. This then calls the Cacli command below
 
-        def __init__(self,piezo_driver_target:str,piezo_address:int,piezo_stage:str,temperature_kelvin:float,
-                    frequency_hz:int,relative_step_size_percent:float,
-                    torque_factor:int = 1,cacli_version:CacliVersion = CacliVersion.v7,
-                    time_out:float = 0.1,delay_between_attempts_s:int = 5,number_of_attempts:int = 5):
-            """This is a basic command method for controlling the JPE positioners over USB using the cacli commands 
-                This treats the JPE as a PositionerSingleAxis class it is for controlling a CADM2 module by JPE
+Command [foll. by enter] cacli MOV [ADDR] [STAGE] [TEMP] [DIR] [FREQ] [REL] [STEPS] [TRQFR]
+Command (example) cacli MOV 1 1 600 100 0 293 CLA2601 1
 
-            Args:
-               
-            """
-            self.piezo_driver_target = piezo_driver_target
-            self.piezo_address = piezo_address
-            self.piezo_stage = piezo_stage
-            self.temperature_kelvin = temperature_kelvin
-            self.frequency_hz = frequency_hz
-            self.relative_step_size_percent = relative_step_size_percent
-            self.torque_factor = torque_factor
-            self.cacli_version = cacli_version
-            self.time_out = time_out
-            self.delay_between_attempts_s = delay_between_attempts_s
-            self.number_of_attempts = number_of_attempts
+`jpe_positioner.move_positioner(direction,steps)`
+- direction:bool = True is clockwise or forward and False is counterclockwise or backward
+- steps:int = The number of steps that are to be taken
+Returns 
+- response:int = The response from cacli command line
+>[!NOTE]
+> The rest of the inputs are drawn from the class definitions this is done to simplify the command directly and allow for occasional updating of the positioner temperatures and other properties
 
-        #########################################################################################################################################################################    
-        # Implementation of the abstract signal generator functions 
-        #########################################################################################################################################################################    
-    
-        def move_positioner(self,direction,steps):
-            """
-            The move command starts moving an actuator with specified parameters. If an RSM or OEM2 is
-            installed, the actuator position will be tracked automatically if the actuator is fitted with a Resistive
-            Linear Sensor (-RLS option) or Cryo Optical Encoder (-COE option) and connected to one of the channels
-            of the RSM or OEM2 module.
+## Stop Positioner
+This command tells cacli to stop the positioner at the address of the piezo target
 
-            Command [foll. by enter] cacli MOV [ADDR] [STAGE] [TEMP] [DIR] [FREQ] [REL] [STEPS] [TRQFR]
-            Command (example) cacli MOV 1 1 600 100 0 293 CLA2601 1
-            
-            cacli @1038E201905-14 MOV 3 CLA2601 300 0 200 75 100 1.0
+`response = jpe_positioner.stop_positioner()`
+- normal_output:bool(optional, default True) = Verbose error response (True) muted(False)    
+Returns
+- response:int = The response from cacli command line
 
-            Response (example) Actuating the stage.
-            """
-            piezo_driver_target = self.piezo_driver_target
-            piezo_address = self.piezo_address
-            piezo_stage = self.piezo_stage
-            temperature_kelvin = self.temperature_kelvin
-            frequency_hz = self.frequency_hz
-            relative_step_size = self.relative_step_size_percent
-            version = self.cacli_version
+## Check Cacli Connection
 
-            
-            if self.torque_factor <=30 and self.torque_factor >= 1:
-                trqfr = self.torque_factor
-            else:
-                raise ValueError(f"TRQFR must be set between 1 and 30  as well as being an integer you entered {trqfr}")
+This command is used to check that the actual hub is connected it does not check the individual drivers it is good for trouble shooting to see if your module is disconnecting regularly or if you have a connection
 
-            # Chooses the versions commands 
-            match version:
-                case CacliVersion.v6:
-                    command = f"cacli @{piezo_driver_target} MOV {piezo_address} {piezo_stage} {temperature_kelvin} {direction} {frequency_hz} {relative_step_size} {steps} {trqfr}"
-                case CacliVersion.v7:
-                    command = f"cacli @{piezo_driver_target} MOV {piezo_address} {direction} {frequency_hz} {relative_step_size} {steps} {temperature_kelvin} {piezo_stage} {trqfr}"
-                case _:
-                    raise NotImplemented(f"The cacli version {version.name} has not been implemented yet")
-            
-            response = self.cacli_command(command)
-
-            return response
-
-        def stop_positioner(self,normal_output=True):
-            """
-            Emergency stop all piezos in motion
-            """
-            piezo_driver_target = self.piezo_driver_target
-            piezo_address = self.piezo_address
-
-            command = f"cacli @{piezo_driver_target} STP {piezo_address}"
-
-            if normal_output:
-
-                response = self.cacli_command(command)
-                return response
-            else:
-                #This is to mute the response for use with the GUI
-                self.cacli_command(command)
-                return None
-
-            
-        # For a connected device there isn't much to check with a third party controlled device 
-        def make_connection(self):
-            if not self.check_cacli_connection():
-                raise Exception(f"Failed to connect to specified device target: {self.piezo_target}")
-            
-        def close_connection(self):
-            pass
-        
-
-        #########################################################################################################################################################################    
-        # Base Commands 
-        #########################################################################################################################################################################    
-        def cacli_command(self,command,retry_after_failure=False):
-            for n in range(self.number_of_attempts):
-                try:
-                    p = Popen(command.split(" "), stdin=PIPE, stdout=PIPE, stderr=PIPE)
-                    output, err = p.communicate(b"input data that is passed to subprocess' stdin",timeout=self.time_out)
-                    return output.decode("utf-8")
-                except:
-                    if retry_after_failure:
-                        time.sleep(self.delay_between_attempts_s)
-                    else:
-                        # There is a error with certain commands like MOV for newer CLI programs by JPE that means the command line may not receive an exit to new line 
-                        # This means that it will never time out because it maintains a open line so if we want to continue this must be timed out 
-                        # This is unfortunately not something we are likely able to fix 
-                        return -1
-                    
-            raise Exception(f"Failed to execute {command} after {self.number_of_attempts} attempts")
-            
-        def check_cacli_connection(self):
-            
-            # call command
-            command =  "cacli /USB"
-
-            response = self.cacli_command(command, retry_after_failure=True)
-            
-            # check if controller id is connected 
-            if self.piezo_driver_target in response:
-                target_connected = True
-            else:
-                target_connected = False
-                
-            return target_connected
-
-
-        def __repr__(self):
-            return f"Target Id: {self.piezo_driver_target}\nAddress: {self.piezo_address}\nStage: {self.piezo_stage}"
-
+`response = jpe_positioner.check_cacli_connection()`
+Returns
+- response:bool = True and is connected or False and the unit is not connected
