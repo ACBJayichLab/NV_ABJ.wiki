@@ -1,12 +1,32 @@
-    __all__ = ["NiDaqSingleAxisScanner"]
-    """
-    This is a national instruments controlling class that also includes class that are directly controlled by the DAQ
-    These instruments include the SRS because it is triggered by the DAQ when a list is iterated,
-    the NpPoint Z confocal piezo because the daq provides a voltage that it chases to set the z height,
-    the attocube piezos because they rely on an input and output of the daq to be monitored and controlled ,
-    the fast steering mirror because it is controlled in xy position by the daq, and the photo diode that collects the green power 
-    """
+This is a national instruments controlling class that also includes class that are directly controlled by the DAQ
+These instruments include the SRS because it is triggered by the DAQ when a list is iterated, the NpPoint Z confocal piezo because the daq provides a voltage that it chases to set the z height, the attocube piezos because they rely on an input and output of the daq to be monitored and controlled, the fast steering mirror because it is controlled in xy position by the daq, and the photo diode that collects the green power 
 
+# Initialization
+
+`scanner = NiDaqSingleAxisScanner(1,“PXI1Slot3”,”ao0”)`
+
+- conversion_volts_per_meter:float = How many volts would it be to move the scanner one meter yes this is large but thats just for conversion to standard units 
+- device_name_output:str = Device name for the output e.g. "PXI1Slot3"
+- channel_name_output:str = Name for the channel output e.g. "ao0"
+- device_name_input:str (Optional) = Device name that the voltage input is attached to e.g. "PXI1Slot3" default None
+- channel_name_input:str (Optional) = Name for the channel input e.g. "ai0" default None
+- position_limits_m:tuple (Optional) = (Lower limit on distance, Upper limit on distance) in meters. This is to stop over-volting or going past a arbitrary limit. default (None,None) 
+
+This is the settings for how the daq will wait for a voltage to be reached 
+- timeout_waiting_for_voltage_set_s:int (Optional) = default to 10 seconds
+- stability_voltage_difference:float (Optional) = default to 0.004 V/sample set
+- voltage_sample_rate:int (Optional) = default to 1000 samples
+- samples_per_read:int (Optional) = default to 100 samples 
+
+# Commands 
+
+## Set Position
+This function sets a position in meters as long as it’s within the limits defined. It then will set the daq to a converted voltage. The actual operation of this function will vary based on if you have included a voltage input or just a voltage output. If you have not included a voltage input the daq out put will set the value of the calculated voltage and assume it reaches what we need by calling `voltage_out` otherwise the command will try to wait for the stabilization of the scanner using `wait_for_voltage`
+
+`scanner.set_position_m(position)`
+- position:float = The ideal position for the scanner to reach
+
+## 
     import numpy as np # used to calculate means and normal error 
     import time # used for timing out the daq interactions
 
