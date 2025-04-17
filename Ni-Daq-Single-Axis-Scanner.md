@@ -8,6 +8,8 @@ These instruments include the SRS because it is triggered by the DAQ when a list
 - conversion_volts_per_meter:float = How many volts would it be to move the scanner one meter yes this is large but thats just for conversion to standard units 
 - device_name_output:str = Device name for the output e.g. "PXI1Slot3"
 - channel_name_output:str = Name for the channel output e.g. "ao0"
+
+If your scanner has feedback you can define the following values with keyword arguments 
 - device_name_input:str (Optional) = Device name that the voltage input is attached to e.g. "PXI1Slot3" default None
 - channel_name_input:str (Optional) = Name for the channel input e.g. "ai0" default None
 - position_limits_m:tuple (Optional) = (Lower limit on distance, Upper limit on distance) in meters. This is to stop over-volting or going past a arbitrary limit. default (None,None) 
