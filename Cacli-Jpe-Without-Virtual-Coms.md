@@ -53,11 +53,14 @@ The move command starts moving an actuator with specified parameters. If an RSM 
 Command [foll. by enter] cacli MOV [ADDR] [STAGE] [TEMP] [DIR] [FREQ] [REL] [STEPS] [TRQFR]
 Command (example) cacli MOV 1 1 600 100 0 293 CLA2601 1
 
-`jpe_positioner.move_positioner(direction,steps)`
+`response = jpe_positioner.move_positioner(direction,steps)`
+
 - direction:bool = True is clockwise or forward and False is counterclockwise or backward
 - steps:int = The number of steps that are to be taken
+
 Returns 
 - response:int = The response from cacli command line
+
 >[!NOTE]
 > The rest of the inputs are drawn from the class definitions this is done to simplify the command directly and allow for occasional updating of the positioner temperatures and other properties
 
@@ -65,7 +68,8 @@ Returns
 This command tells cacli to stop the positioner at the address of the piezo target
 
 `response = jpe_positioner.stop_positioner()`
-- normal_output:bool(optional, default True) = Verbose error response (True) muted(False)    
+- normal_output:bool(optional, default True) = Verbose error response (True) muted(False)  
+  
 Returns
 - response:int = The response from cacli command line
 
@@ -74,5 +78,6 @@ Returns
 This command is used to check that the actual hub is connected it does not check the individual drivers it is good for trouble shooting to see if your module is disconnecting regularly or if you have a connection
 
 `response = jpe_positioner.check_cacli_connection()`
+
 Returns
 - response:bool = True and is connected or False and the unit is not connected
