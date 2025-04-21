@@ -1,3 +1,0 @@
-- Home
-- Scanners
-  - National Instruments Scanner
