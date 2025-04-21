@@ -1,3 +1,6 @@
+# Importing 
+`from NV_ABJ.hardware_interfaces.scanner.ni_daq_scanner.ni_daq_scanner import *`
+
 This is a national instruments controlling class that also includes class that are directly controlled by the DAQ
 These instruments include the SRS because it is triggered by the DAQ when a list is iterated, the NpPoint Z confocal piezo because the daq provides a voltage that it chases to set the z height, the attocube piezos because they rely on an input and output of the daq to be monitored and controlled, the fast steering mirror because it is controlled in xy position by the daq, and the photo diode that collects the green power 
 
