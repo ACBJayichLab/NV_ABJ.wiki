@@ -39,7 +39,7 @@ If you would like to use the wildcard import, you have to use the `__all__` meth
 > You can install these packages from any Python file after using the installer. Be aware that the implementation does not make a single instance of the class, so each separate file run will be a different class, and your current settings will not be preserved. 
 
 >[!IMPORTANT]
-> [Example Experimental Configuration](url)
+> [Example Experimental Configuration](https://github.com/ACBJayichLab/NV_ABJ/blob/main/Example%20Setups/experimental_configuration.zip)
 
 ## Creating the Image Scan GUI
 The user interfaces for many experiments will be relatively similar, and we can benefit from the ability to share that functionality with others. This is why the user interface is broken into “widgets” or smaller, contained items that can link together in a larger system. Below is a provided interface with basic functionality. You will simply need to update the fields of the different modules using the format provided in the code. This is all done using PyQt5, where you can use the GUI designer tool to edit the main layout of the GUI. 
