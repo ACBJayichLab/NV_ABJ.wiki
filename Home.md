@@ -31,19 +31,15 @@ The experimental folder provides the basic layout for a package that can be inst
 
 This will install the files you edit here. It is not necessary, but I added the files `hardware_interfaces.py` and `experimental_logic.py` as common breaks for the installation.
 
-In the selected files, you can import the desired modules using the absolute paths for the `NV_ABJ` module and filling out the required fields. An example of this is below for the DAQ-controlled photon counter.
-
-> In my hardware_interfaces.py
-
-> In my experimental_logic.py
+In the selected files, you can import the desired modules using the absolute paths for the `NV_ABJ` module and filling out the required fields. 
 
 If you would like to use the wildcard import, you have to use the `__all__` method; an example of this is below.
 
 >[!NOTE]
 > You can install these packages from any Python file after using the installer. Be aware that the implementation does not make a single instance of the class, so each separate file run will be a different class, and your current settings will not be preserved. 
 
->[!CAUTION]
-> Add link to folder 
+>[!IMPORTANT]
+> [Example Experimental Configuration](url)
 
 ## Creating the Image Scan GUI
 The user interfaces for many experiments will be relatively similar, and we can benefit from the ability to share that functionality with others. This is why the user interface is broken into “widgets” or smaller, contained items that can link together in a larger system. Below is a provided interface with basic functionality. You will simply need to update the fields of the different modules using the format provided in the code. This is all done using PyQt5, where you can use the GUI designer tool to edit the main layout of the GUI. 
